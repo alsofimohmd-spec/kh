@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Baloo Bhaijaan 2", "Tajawal", system-ui, sans-serif;
+  --font-body: "Tajawal", "Baloo Bhaijaan 2", system-ui, sans-serif;
+
+  --color-paper: #fff7ea;
+  --color-paper-deep: #f6ead6;
+  --color-ink: #16324f;
+  --color-ink-soft: #4a6480;
+  --color-teal: #0e8f96;
+  --color-teal-dark: #0a6b71;
+  --color-coral: #ff6b35;
+  --color-sun: #ffc53d;
+  --color-rose: #e5486b;
+  --color-leaf: #2e9e5b;
+  --color-grape: #7b5ea7;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 33px,
+      rgba(22, 50, 79, 0.07) 33px 34px
+    ),
+    radial-gradient(circle at 12% 8%, rgba(255, 197, 61, 0.18), transparent 42%),
+    radial-gradient(circle at 88% 72%, rgba(14, 143, 150, 0.12), transparent 45%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+
+/* ——— بطاقات الدفتر ———
+   :where() تصفر الأولوية حتى تتفوّق أدوات Tailwind فوق الخلفيات الافتراضية */
+:where(.paper-card) {
+  position: relative;
+  background: #fffdf8;
+  border: 2px solid rgba(22, 50, 79, 0.14);
+  border-radius: 14px;
+  box-shadow:
+    0 2px 0 rgba(22, 50, 79, 0.1),
+    0 14px 28px -18px rgba(22, 50, 79, 0.55);
+}
+
+.tape {
+  position: absolute;
+  top: -14px;
+  width: 92px;
+  height: 26px;
+  border-radius: 3px;
+  opacity: 0.85;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.35) 0 6px,
+    transparent 6px 12px
+  );
+  box-shadow: 0 2px 6px -2px rgba(22, 50, 79, 0.4);
+}
+
+.stamp {
+  border: 3px double currentColor;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-8deg);
+}
+
+.btn-kid {
+  font-family: var(--font-display);
+  border-radius: 999px;
+  border: 2px solid var(--color-ink);
+  box-shadow: 0 4px 0 var(--color-ink);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.15s ease;
+}
+.btn-kid:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--color-ink);
+}
+.btn-kid:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--color-ink);
+}
+
+:where(.chip) {
+  font-family: var(--font-display);
+  border: 2px solid rgba(22, 50, 79, 0.75);
+  border-radius: 12px;
+  background: #fffdf8;
+  box-shadow: 0 3px 0 rgba(22, 50, 79, 0.65);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.15s ease;
+}
+.chip:hover {
+  transform: translateY(-2px) rotate(-0.6deg);
+}
+.chip:disabled {
+  opacity: 1;
+}
+
+.rule-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 27px,
+    rgba(22, 50, 79, 0.12) 27px 28px
+  );
+}
+
+.notebook-margin {
+  box-shadow: inset -46px 0 0 -44px rgba(229, 72, 107, 0.55);
+}
+
+@keyframes popStar {
+  0% {
+    transform: scale(0.3) rotate(-25deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.25) rotate(8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+.pop-star {
+  animation: popStar 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+}
+
+@keyframes shakeX {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-7px);
+  }
+  45% {
+    transform: translateX(6px);
+  }
+  70% {
+    transform: translateX(-4px);
+  }
+}
+.shake {
+  animation: shakeX 0.4s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop-star,
+  .shake {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    background-image: none;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .paper-card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}
